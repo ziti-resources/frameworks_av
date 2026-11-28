@@ -479,7 +479,7 @@ private:
     // property "debug.stagefright.snap_timestamps" will be checked. If the
     // value of the property is set to any value other than 1, mSnapTimestamps
     // will be set to false. Otherwise, mSnapTimestamps will be set to true.
-    // (mSnapTimestamps will be false for time lapse recording regardless of the
+    // (mSnapTimestamps will be true for time lapse recording regardless of the
     // value of the property.)
     //
     // If mSnapTimestamps is true, i.e., timestamp snapping is enabled, the
