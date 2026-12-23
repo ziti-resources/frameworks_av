@@ -149,6 +149,10 @@ cc_defaults {
     name: "libcodec2-aidl-common-defaults",
     min_sdk_version: "30",
     vendor_available: true,
+    cflags: select(soong_config_variable("camera", "oplus_snap_timelapse_timestamps"), {
+        true: ["-DOPLUS_SNAP_TIMELAPSE_TIMESTAMPS"],
+        default: [],
+    }),
     apex_available: [
         "//apex_available:platform",
         "com.android.media.swcodec",

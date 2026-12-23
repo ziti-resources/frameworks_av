@@ -1188,6 +1188,10 @@ status_t GraphicBufferSource::setTimeLapseConfig(double fps, double captureFps) 
     if (captureFps > fps) {
         mSnapTimestamps =
                 1 == base::GetIntProperty("debug.stagefright.snap_timestamps", int64_t(0));
+#ifdef OPLUS_SNAP_TIMELAPSE_TIMESTAMPS
+    } else if (fps > 2 * captureFps) {
+        mSnapTimestamps = true;
+#endif
     } else {
         mSnapTimestamps = false;
     }

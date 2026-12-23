@@ -511,15 +511,15 @@ private:
     // These modes must be configured by calling setTimeLapseConfig() before
     // using this source.
     //
-    // Timestamp snapping for slow motion recording
-    // ============================================
+    // Timestamp snapping
+    // ==================
     //
     // When the slow motion mode is configured with setTimeLapseConfig(), the
     // property "debug.stagefright.snap_timestamps" will be checked. If the
     // value of the property is set to any value other than 1, mSnapTimestamps
     // will be set to false. Otherwise, mSnapTimestamps will be set to true.
-    // (mSnapTimestamps will be false for time lapse recording regardless of the
-    // value of the property.)
+    // For time lapse, snapping is enabled only when SNAP_TIME_LAPSE_TIMESTAMPS
+    // is defined and the encoding rate exceeds twice the capture rate.
     //
     // If mSnapTimestamps is true, i.e., timestamp snapping is enabled, the
     // first source timestamp will be used as the source base time; afterwards,

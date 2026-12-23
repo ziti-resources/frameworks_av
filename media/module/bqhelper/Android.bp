@@ -60,7 +60,10 @@ cc_defaults {
         "-Wall",
         "-Wno-unused-parameter",
         "-Wno-documentation",
-    ],
+    ] + select(soong_config_variable("camera", "oplus_snap_timelapse_timestamps"), {
+        true: ["-DOPLUS_SNAP_TIMELAPSE_TIMESTAMPS"],
+        default: [],
+    }),
 
     sanitize: {
         misc_undefined: [
